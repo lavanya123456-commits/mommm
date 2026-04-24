@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Moms Store</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #eef2f7;
+}
+
+header {
+  background: #4f6df5;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.container {
+  display: flex;
+  padding: 20px;
+}
+
+.filters {
+  width: 200px;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-right: 20px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  flex: 1;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+button {
+  background: #4f6df5;
+  color: white;
+  border: none;
+  padding: 8px;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.details {
+  margin: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  Moms Store
+  <div>Cart (<span id="cart">0</span>)</div>
+</header>
+
+<div class="container">
+
+<div class="filters">
+  <h3>Category</h3>
+  <select id="filter">
+    <option value="all">All</option>
+    <option value="face">Face</option>
+    <option value="lip">Lip</option>
+  </select>
+</div>
+
+<div class="products" id="list"></div>
+
+</div>
+
+<div class="details" id="details">
+  <h2>Click a product to see details</h2>
+</div>
+
+<script>
+
+// ✅ USING STABLE IMAGE LINKS (NO BREAK ISSUE)
+const products = [
+  {id:1,name:"Hydrating Face Cream",price:12,cat:"face",desc:"Keeps skin soft and hydrated",
+   img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Cream_in_container.jpg"},
+
+  {id:2,name:"Vitamin C Moisturizer",price:14,cat:"face",desc:"Brightens and nourishes skin",
+   img:"https://upload.wikimedia.org/wikipedia/commons/0/0b/Cosmetic_cream.jpg"},
+
+  
+
+  {id:5,name:"Vitamin C Serum",price:18,cat:"face",desc:"Boosts glow and reduces dullness",
+   img:"https://upload.wikimedia.org/wikipedia/commons/4/4f/Serum_cosmetic.jpg"},
+
+  {id:6,name:"Hyaluronic Serum",price:20,cat:"face",desc:"Hydrates deeply",
+   img:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Dropper_bottle.jpg"},
+
+  {id:7,name:"Strawberry Lip Balm",price:5,cat:"lip",desc:"Softens lips with fruity care",
+   img:"https://upload.wikimedia.org/wikipedia/commons/5/5e/Lip_balm.jpg"},
+
+  {id:8,name:"Aloe Lip Balm",price:6,cat:"lip",desc:"Natural lip hydration",
+   img:"https://upload.wikimedia.org/wikipedia/commons/7/70/Lip_balm_tube.jpg"}
+];
+
+let cart = 0;
+
+function show(data) {
+  let out = "";
+  data.forEach(p => {
+    out += `
+      <div class="card" onclick="showDetails(${p.id})">
+        <img src="${p.img}" onerror="this.src='https://via.placeholder.com/300'">
+        <h4>${p.name}</h4>
+        <p>$${p.price}</p>
+        <button onclick="add(event)">Add to Cart</button>
+      </div>
+    `;
+  });
+  document.getElementById("list").innerHTML = out;
+}
+
+function add(e) {
+  e.stopPropagation();
+  cart++;
+  document.getElementById("cart").innerText = cart;
+}
+
+function showDetails(id) {
+  const p = products.find(x => x.id === id);
+  document.getElementById("details").innerHTML = `
+    <h2>${p.name}</h2>
+    <p><b>Price:</b> $${p.price}</p>
+    <p>${p.desc}</p>
+  `;
+}
+
+document.getElementById("filter").onchange = function() {
+  let val = this.value;
+  if(val === "all") show(products);
+  else show(products.filter(p => p.cat === val));
+};
+
+show(products);
+
+</script>
+
+</body>
+</html>
